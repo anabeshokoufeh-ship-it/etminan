@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Pinar FD VF (Variable Persian Font with Farsi Digits)
+   Uses locally installed Pinar FD VF or a self-hosted /public/fonts/Pinar-FD-VF.woff2,
+   with Vazirmatn as an immediate web fallback so typography stays sharp everywhere. */
+@font-face {
+  font-family: "Pinar FD VF";
+  src:
+    local("Pinar FD VF"),
+    local("Pinar-FD-VF"),
+    local("Pinar"),
+    url("/fonts/Pinar-FD-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Pinar FD VF", "Pinar", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  /* Minimalist gallery white + warm travertine & Mashad Leather luxury neutrals */
+  --color-canvas: #ffffff;
+  --color-studio: #f4f3f0;
+  --color-studio-alt: #eceae5;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #484642;
+  --color-ink-muted: #76736d;
+  --color-hairline: #e6e4df;
+  --color-hairline-strong: #cfc9bf;
+  --color-navy: #2a2927;
+  --color-navy-hover: #141414;
+  --color-taupe: #8f7e6a;
+  --color-taupe-soft: #f2f0ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" on, "lnum" on, "ss01" on;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: "Allura", var(--font-serif);
+}
+
+/* Editorial poster smart crops so product cards stay clean and border-free */
+.crop-magazine-470 {
+  object-fit: cover;
+  object-position: 56% 42%;
+  transform: scale(1.42);
+}
+
+.crop-magazine-cd {
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.36);
+}
+
+.crop-suit-navy {
+  object-fit: cover;
+  object-position: 30% center;
+}
+
+.editorial-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-zoom:hover img {
+  transform: scale(1.035);
+}
+.editorial-zoom:hover img.crop-magazine-470 {
+  transform: scale(1.48);
+}
+.editorial-zoom:hover img.crop-magazine-cd {
+  transform: scale(1.42);
+}
+
+.drawer-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background-color: #d4d2cc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes drawerSlideStart {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideEnd {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-left {
+  animation: drawerSlideStart 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-right {
+  animation: drawerSlideEnd 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "پوشاک اطمینان | Etminan Men's Wear",
+  "description": "فروشگاه رسمی و معرفی کالکشن جدید پوشاک مردانه اطمینان؛ بیش از هفتاد سال اصالت دوخت کت و شلوار فاستونی، کت تک، شلوار و سفارشات سازمانی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

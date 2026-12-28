@@ -1,0 +1,106 @@
+{
+  "project": "Etminan Men's Wear Redesign (پوشاک اطمینان)",
+  "direction": "rtl",
+  "locale": "fa-IR",
+  "desktopWidth": 1440,
+  "typography": {
+    "primaryPersian": {
+      "family": "Pinar FD VF",
+      "fallback": ["Vazirmatn", "system-ui", "sans-serif"],
+      "weights": [200, 300, 400, 500, 600],
+      "note": "Commercial variable font with Farsi digits; place Pinar-FD-VF.woff2 inside /fonts/."
+    },
+    "englishSerif": {
+      "family": "Cormorant Garamond",
+      "weights": [400, 500]
+    },
+    "englishCalligraphy": {
+      "family": "Allura",
+      "usage": "Matches the Rosaline-style flowing calligraphy signature for 'Etminan' on hero & gift card banners."
+    }
+  },
+  "colorTokens": {
+    "canvas": "#FFFFFF",
+    "studio": "#F4F3F0",
+    "studioAlt": "#ECEAE5",
+    "ink": "#1A1A1A",
+    "obsidian": "#141414",
+    "warmCharcoal": "#1F1F1D",
+    "inkSoft": "#484642",
+    "inkMuted": "#76736D",
+    "hairline": "#E6E4DF",
+    "hairlineStrong": "#CFC9BF",
+    "accentCharcoal": "#2A2927",
+    "accentTaupe": "#8F7E6A",
+    "champagneText": "#D9CEC0"
+  },
+  "sections": [
+    { "id": "header", "heightPx": 68, "type": "sticky", "zones": ["Logo+Brand", "5 Single-line Nav Links", "Search+Wishlist+Bag"] },
+    { "id": "hero", "aspect": "16:8.2", "style": "Dark blurred menswear campaign with Rosaline-style calligraphy 'Etminan — NEW COLLECTION' + two-cell bottom CTA bar" },
+    { "id": "catalog", "columnsDesktop": 3, "cardAspect": "4:4.35", "features": ["Inline category underline tabs", "Wishlist heart toggle", "Hover quick-size strip", "Open more toggle (3 -> 7)"] },
+    { "id": "built-to-last", "layout": "50/50 split", "asset": "IMG_9931_bf8c3e0e.JPG", "fit": "contain" },
+    { "id": "promo-banner", "aspect": "21:8", "style": "Full-width atmospheric campaign banner with dark 40% scrim and centered Persian gift offer copy" },
+    {
+      "id": "corporate-gift-slider",
+      "layout": "50/50 split carousel",
+      "autoAdvanceMs": 6500,
+      "pauseOnHover": true,
+      "slides": [
+        {
+          "index": 1,
+          "id": "bespoke-packaging",
+          "theme": "dark",
+          "panelBg": "#141414",
+          "scriptWord": "Etminan",
+          "title": "بسته‌بندی اختصاصی هدایای سازمانی",
+          "subtitle": "جعبه، پاکت و روبان اختصاصی برای ست‌های کراوات، پوشت و کمربند چرم طبیعی.",
+          "buttonLabel": "اطلاعات بیشتر",
+          "asset": "etminan_packaging_set_mockup_1798446091801.jpg"
+        },
+        {
+          "index": 2,
+          "id": "executive-card",
+          "theme": "light",
+          "panelBg": "#F4F3F0",
+          "scriptWord": "Etminan",
+          "title": "کارت اعتباری ویژه مدیران و سازمان‌ها",
+          "subtitle": "درج لوگوی سازمان و قابل استفاده در تمام شعب مشهد و فروشگاه اینترنتی اطمینان.",
+          "buttonLabel": "اطلاعات بیشتر",
+          "asset": "etminan_digital_card_mockup_1798446091894.jpg"
+        },
+        {
+          "index": 3,
+          "id": "corporate-gift-card",
+          "theme": "dark",
+          "panelBg": "#1F1F1D",
+          "scriptWord": "Etminan",
+          "title": "کارت هدیه‌ی سازمانی اطمینان",
+          "subtitle": "با کارت اعتباری اطمینان، قدرت انتخاب را به مخاطبانتان هدیه می‌دهید.",
+          "buttonLabel": "اطلاعات بیشتر",
+          "asset": "etminan_gift_box_mockup_1798446090165.jpg",
+          "cssFilter": "saturate(0.15) contrast(1.03)"
+        }
+      ]
+    },
+    { "id": "about", "layout": "Hairline header + 21:9 Atelier banner + 5/7 prose & studio still-life split" },
+    { "id": "corporate-banner", "aspect": "21:8.8", "style": "Wide executives campaign with light RTL scrim + two-cell bottom CTA bar" },
+    { "id": "footer", "bg": "#F2F2F0", "layout": "3-zone minimal footer" }
+  ],
+  "motions": [
+    { "name": "Card Image Hover Zoom", "durationMs": 700, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "property": "transform: scale(1 -> 1.035)" },
+    { "name": "Quick Size Strip Reveal", "durationMs": 300, "easing": "ease", "property": "transform: translateY(100% -> 0)" },
+    { "name": "Two-Cell CTA Arrow Slide", "durationMs": 300, "easing": "ease", "property": "transform: translateX(0 -> -6px)" },
+    { "name": "Gift Slider Crossfade", "durationMs": 700, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "property": "opacity: 0 -> 1" },
+    { "name": "Gift Slider Panel Color Shift", "durationMs": 500, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "property": "background-color transition" },
+    { "name": "Gift Slider Image Slow Drift", "durationMs": 6000, "easing": "ease-out", "property": "transform: scale(1 -> 1.03)" },
+    { "name": "Gift Slider Progress Indicator", "durationMs": 300, "easing": "ease", "property": "width: 20px -> 40px" },
+    { "name": "Cart Drawer Slide (RTL Left)", "durationMs": 240, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "property": "transform: translateX(-100% -> 0)" },
+    { "name": "Mobile Menu Slide (RTL Right)", "durationMs": 240, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "property": "transform: translateX(100% -> 0)" },
+    { "name": "Modal / Overlay Backdrop Fade", "durationMs": 180, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "property": "opacity: 0 -> 1" }
+  ],
+  "branches": [
+    { "name": "شعبه معلم", "address": "مشهد، بلوار معلم، چهارراه دانش‌آموز، جنب معلم ۴۱", "phone": "051-38909156" },
+    { "name": "شعبه صیاد شیرازی", "address": "مشهد، بلوار صیاد شیرازی، بین صیاد ۸ و ۱۰ (جنب صیاد ۱۰)", "phone": "051-38918390" },
+    { "name": "شعبه هاشمیه", "address": "مشهد، بلوار هاشمیه، نبش هاشمیه ۳۷", "phone": "051-38838296" }
+  ]
+}
